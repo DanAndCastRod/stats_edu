@@ -170,7 +170,9 @@ export function ForecastingWorkbench() {
             {/* Error Metrics Ribbon */}
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <span className="text-[10px] uppercase font-bold text-slate-400">Pronóstico Próximo ($t+1$)</span>
+                    <span className="text-[10px] uppercase font-bold text-slate-400">
+                        Pronóstico Próximo (<span className="normal-case"><MathFormula formula="t+1" /></span>)
+                    </span>
                     <div className="text-xl font-black text-indigo-600 dark:text-indigo-400 mt-0.5">
                         {results.nextForecast}
                     </div>
@@ -209,7 +211,7 @@ export function ForecastingWorkbench() {
             {/* Layout: Controls + Graphic */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Method Configuration */}
-                <div className="lg:col-span-4 space-y-4">
+                <div className="lg:col-span-4 space-y-4 min-w-0">
                     <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 text-xs">
                         <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                             <Sliders className="w-4 h-4 text-indigo-600" />
@@ -268,7 +270,7 @@ export function ForecastingWorkbench() {
                         {method === "sma" && (
                             <div>
                                 <div className="flex justify-between font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                                    <span>Ventana Móvil ($k$):</span>
+                                    <span>Ventana Móvil (<MathFormula formula="k" />):</span>
                                     <span className="font-mono text-indigo-600 font-bold">{windowK} períodos</span>
                                 </div>
                                 <input
@@ -285,7 +287,7 @@ export function ForecastingWorkbench() {
                         {method !== "sma" && (
                             <div>
                                 <div className="flex justify-between font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                                    <span>Parámetro de Nivel ($\alpha$):</span>
+                                    <span>Parámetro de Nivel (<MathFormula formula="\alpha" />):</span>
                                     <span className="font-mono text-indigo-600 font-bold">{alpha}</span>
                                 </div>
                                 <input
@@ -303,7 +305,7 @@ export function ForecastingWorkbench() {
                         {method === "holt" && (
                             <div>
                                 <div className="flex justify-between font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                                    <span>Parámetro de Tendencia ($\beta$):</span>
+                                    <span>Parámetro de Tendencia (<MathFormula formula="\beta" />):</span>
                                     <span className="font-mono text-indigo-600 font-bold">{beta}</span>
                                 </div>
                                 <input
@@ -325,7 +327,7 @@ export function ForecastingWorkbench() {
                             <Layers className="w-3.5 h-3.5 text-indigo-600" />
                             Ecuaciones del Pronóstico
                         </div>
-                        <div className="space-y-1.5 text-slate-600 dark:text-slate-400 font-mono text-[11px]">
+                        <div className="space-y-1.5 text-slate-600 dark:text-slate-400 font-mono text-[11px] overflow-x-auto">
                             <div><MathFormula formula="SES: \quad F_{t+1} = \alpha A_t + (1-\alpha) F_t" /></div>
                             <div><MathFormula formula="Holt: \quad L_t = \alpha A_t + (1-\alpha)(L_{t-1}+T_{t-1})" /></div>
                             <div><MathFormula formula="T_t = \beta(L_t - L_{t-1}) + (1-\beta)T_{t-1}" /></div>
@@ -335,20 +337,20 @@ export function ForecastingWorkbench() {
                 </div>
 
                 {/* SVG Forecasting Line Chart */}
-                <div className="lg:col-span-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-                    <div className="flex items-center justify-between">
+                <div className="lg:col-span-8 bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 min-w-0">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                            <BarChart2 className="w-4 h-4 text-indigo-600" />
+                            <BarChart2 className="w-4 h-4 text-indigo-600 shrink-0" />
                             <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                                 Trayectoria de la Demanda Real vs Pronóstico Ajustado
                             </h4>
                         </div>
-                        <div className="flex items-center gap-3 text-[11px] font-mono">
+                        <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono">
                             <span className="flex items-center gap-1 text-slate-900 dark:text-slate-200 font-bold">
-                                <span className="w-2.5 h-0.5 bg-slate-900 dark:bg-slate-200 inline-block"></span> Demanda Real ($A_t$)
+                                <span className="w-2.5 h-0.5 bg-slate-900 dark:bg-slate-200 inline-block"></span> Demanda Real (<MathFormula formula="A_t" />)
                             </span>
                             <span className="flex items-center gap-1 text-indigo-600 font-bold">
-                                <span className="w-2.5 h-0.5 bg-indigo-500 inline-block"></span> Pronóstico ($F_t$)
+                                <span className="w-2.5 h-0.5 bg-indigo-500 inline-block"></span> Pronóstico (<MathFormula formula="F_t" />)
                             </span>
                         </div>
                     </div>
@@ -467,9 +469,9 @@ export function ForecastingWorkbench() {
                             <thead className="bg-slate-100 dark:bg-slate-800 sticky top-0 text-[10px] text-slate-500 uppercase">
                                 <tr>
                                     <th className="p-2">Período</th>
-                                    <th className="p-2 text-right">Real ($A_t$)</th>
-                                    <th className="p-2 text-right">Pronóstico ($F_t$)</th>
-                                    <th className="p-2 text-right">Error ($e_t$)</th>
+                                    <th className="p-2 text-right">Real (<span className="normal-case"><MathFormula formula="A_t" /></span>)</th>
+                                    <th className="p-2 text-right">Pronóstico (<span className="normal-case"><MathFormula formula="F_t" /></span>)</th>
+                                    <th className="p-2 text-right">Error (<span className="normal-case"><MathFormula formula="e_t" /></span>)</th>
                                     <th className="p-2 text-right">% Error</th>
                                 </tr>
                             </thead>

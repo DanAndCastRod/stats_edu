@@ -217,17 +217,17 @@ export default function ToolsSuitePage() {
         TOOLS_CATALOG.find((t) => t.id === activeToolId)?.component || DistributionWorkbench
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col overflow-x-hidden">
             <Navbar />
 
             {/* Institutional Hero Banner */}
-            <section className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-10 px-4">
-                <div className="container mx-auto max-w-6xl">
+            <section className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-10 px-4 overflow-x-hidden">
+                <div className="container mx-auto max-w-6xl min-w-0">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                        <div>
-                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300 mb-3 border border-blue-200 dark:border-blue-900">
-                                <GraduationCap className="h-3.5 w-3.5" />
-                                Facultad de Ingeniería Industrial — UTP
+                        <div className="min-w-0">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300 mb-3 border border-blue-200 dark:border-blue-900 max-w-full">
+                                <GraduationCap className="h-3.5 w-3.5 shrink-0" />
+                                <span className="truncate">Facultad de Ingeniería Industrial — UTP</span>
                             </div>
                             <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
                                 Pool de Herramientas Computacionales e Interactivas
@@ -238,9 +238,9 @@ export default function ToolsSuitePage() {
                         </div>
 
                         {/* Fast Stats */}
-                        <div className="flex md:flex-col gap-3 shrink-0">
+                        <div className="grid grid-cols-2 md:grid-cols-1 gap-3 shrink-0">
                             <div className="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
-                                <span className="text-xl font-black text-blue-900 dark:text-blue-400 font-mono">6</span>
+                                <span className="text-xl font-black text-blue-900 dark:text-blue-400 font-mono">{TOOLS_CATALOG.length}</span>
                                 <span className="text-[11px] font-semibold text-slate-500 block">Calculadoras Full-Featured</span>
                             </div>
                             <div className="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
@@ -253,7 +253,7 @@ export default function ToolsSuitePage() {
                     {/* Filter & Search Bar */}
                     <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-6 border-t border-slate-200 dark:border-slate-800">
                         {/* Category Buttons */}
-                        <div className="flex flex-wrap gap-1.5 text-xs font-bold">
+                        <div className="flex flex-wrap gap-1.5 text-xs font-bold min-w-0">
                             {[
                                 { id: "all", label: "Todas" },
                                 { id: "stats", label: "Estadística & Probabilidad" },
@@ -276,7 +276,7 @@ export default function ToolsSuitePage() {
                         </div>
 
                         {/* Search Input */}
-                        <div className="relative min-w-[240px]">
+                        <div className="relative w-full sm:w-auto sm:min-w-[240px]">
                             <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                             <input
                                 type="text"
@@ -291,12 +291,12 @@ export default function ToolsSuitePage() {
             </section>
 
             {/* Main Interactive Workspace Area */}
-            <main className="container mx-auto max-w-6xl px-4 py-8 flex-1 space-y-8">
+            <main className="container mx-auto max-w-6xl px-4 py-8 flex-1 space-y-8 min-w-0 w-full">
                 {/* Active Tool Embedded View */}
-                <section id="workspace" className="scroll-mt-20">
-                    <div className="flex items-center justify-between mb-4">
+                <section id="workspace" className="scroll-mt-20 min-w-0">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <div className="flex items-center gap-2">
-                            <span className="h-3 w-3 rounded-full bg-emerald-500 animate-pulse" />
+                            <span className="h-3 w-3 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                             <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">
                                 Panel de Simulación Activo
                             </h2>
@@ -307,11 +307,13 @@ export default function ToolsSuitePage() {
                     </div>
 
                     {/* The Active Tool Component */}
-                    <ActiveToolComponent />
+                    <div className="min-w-0">
+                        <ActiveToolComponent />
+                    </div>
                 </section>
 
                 {/* Catalog Cards Grid */}
-                <section className="pt-6 border-t border-slate-200 dark:border-slate-800">
+                <section className="pt-6 border-t border-slate-200 dark:border-slate-800 min-w-0">
                     <div className="mb-4">
                         <h3 className="text-lg font-black text-slate-900 dark:text-white tracking-tight">
                             Catálogo de Herramientas Computacionales
@@ -321,7 +323,7 @@ export default function ToolsSuitePage() {
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 min-w-0">
                         {filteredTools.map((tool) => {
                             const Icon = tool.icon
                             const isActive = activeToolId === tool.id
@@ -334,7 +336,7 @@ export default function ToolsSuitePage() {
                                         const el = document.getElementById("workspace")
                                         if (el) el.scrollIntoView({ behavior: "smooth" })
                                     }}
-                                    className={`p-5 rounded-2xl border cursor-pointer transition-all duration-200 flex flex-col justify-between ${
+                                    className={`min-w-0 p-5 rounded-2xl border cursor-pointer transition-all duration-200 flex flex-col justify-between ${
                                         isActive
                                             ? "bg-blue-50/50 dark:bg-blue-950/20 border-blue-600 shadow-md ring-2 ring-blue-600/20"
                                             : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm"
@@ -343,7 +345,7 @@ export default function ToolsSuitePage() {
                                     <div>
                                         <div className="flex items-center justify-between gap-2 mb-3">
                                             <div
-                                                className={`p-2 rounded-xl ${
+                                                className={`p-2 rounded-xl shrink-0 ${
                                                     isActive
                                                         ? "bg-blue-900 text-white"
                                                         : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
@@ -351,7 +353,7 @@ export default function ToolsSuitePage() {
                                             >
                                                 <Icon className="h-5 w-5" />
                                             </div>
-                                            <div className="flex items-center gap-1.5">
+                                            <div className="flex flex-wrap items-center justify-end gap-1.5">
                                                 <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                                                     {tool.courseCode}
                                                 </span>
@@ -404,8 +406,18 @@ export default function ToolsSuitePage() {
                         </span>{" "}
                         — Laboratorio Computacional del Área de Investigación de Operaciones y Estadística.
                     </div>
-                    <div>
-                        Universidad Tecnológica de Pereira • Pereira, Colombia
+                    <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1">
+                        <span>Universidad Tecnológica de Pereira • Pereira, Colombia</span>
+                        <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">|</span>
+                        <a
+                            href="https://urit.services"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-slate-500 hover:text-blue-700 dark:text-slate-400 dark:hover:text-cyan-400 transition-colors"
+                        >
+                            <span>Desarrollado por</span>
+                            <span className="font-bold text-slate-800 dark:text-slate-200 tracking-tight">URiT</span>
+                        </a>
                     </div>
                 </div>
             </footer>

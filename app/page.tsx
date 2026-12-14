@@ -204,10 +204,22 @@ export default function Home() {
 
                     {/* Footer bottom bar */}
                     <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-                        <div>
-                            &copy; {new Date().getFullYear()} Universidad Tecnológica de Pereira. Facultad de Ingeniería Industrial. Área de Investigación de Operaciones y Estadística.
+                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 text-center md:text-left">
+                            <span>
+                                &copy; {new Date().getFullYear()} Universidad Tecnológica de Pereira. Facultad de Ingeniería Industrial. Área de Investigación de Operaciones y Estadística.
+                            </span>
+                            <span className="text-slate-700" aria-hidden="true">|</span>
+                            <a
+                                href="https://urit.services"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-slate-400 hover:text-cyan-400 transition-colors"
+                            >
+                                <span>Desarrollado por</span>
+                                <span className="font-bold text-slate-200 tracking-tight">URiT</span>
+                            </a>
                         </div>
-                        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-400">
+                        <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] text-slate-400">
                             <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Next.js 15 Static Export</span>
                             <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Pyodide Wasm</span>
                             <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">KaTeX</span>

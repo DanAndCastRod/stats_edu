@@ -175,7 +175,7 @@ export function InventoryOptimizationTool() {
             {/* Metrics Ribbon */}
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
                 <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <span className="text-[10px] uppercase font-bold text-slate-400">Lote EOQ ($Q^*$)</span>
+                    <span className="text-[10px] uppercase font-bold text-slate-400">Lote EOQ (<span className="normal-case"><MathFormula formula="Q^*" /></span>)</span>
                     <div className="text-xl font-black text-emerald-600 dark:text-emerald-400 mt-0.5">
                         {results.eoq.toLocaleString()}
                     </div>
@@ -193,24 +193,24 @@ export function InventoryOptimizationTool() {
                     <div className="text-xl font-black text-amber-600 dark:text-amber-400 mt-0.5">
                         {results.safetyStock.toLocaleString()}
                     </div>
-                    <span className="text-[10px] text-slate-500">Nivel {serviceLevelPercent}% ($Z = {results.zFactor}$)</span>
+                    <span className="text-[10px] text-slate-500">Nivel {serviceLevelPercent}% (<MathFormula formula={`Z = ${results.zFactor}`} />)</span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <span className="text-[10px] uppercase font-bold text-slate-400">Pedidos / Año ($N$)</span>
+                    <span className="text-[10px] uppercase font-bold text-slate-400">Pedidos / Año (<span className="normal-case"><MathFormula formula="N" /></span>)</span>
                     <div className="text-xl font-black text-slate-900 dark:text-white mt-0.5">
                         {results.ordersPerYear}
                     </div>
                     <span className="text-[10px] text-slate-500">reabastecimientos</span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <span className="text-[10px] uppercase font-bold text-slate-400">Tiempo de Ciclo ($T$)</span>
+                    <span className="text-[10px] uppercase font-bold text-slate-400">Tiempo de Ciclo (<span className="normal-case"><MathFormula formula="T" /></span>)</span>
                     <div className="text-xl font-black text-indigo-600 dark:text-indigo-400 mt-0.5">
                         {results.cycleTimeDays}
                     </div>
                     <span className="text-[10px] text-slate-500">días entre órdenes</span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <span className="text-[10px] uppercase font-bold text-slate-400">Costo Total ($TC$)</span>
+                    <span className="text-[10px] uppercase font-bold text-slate-400">Costo Total (<span className="normal-case"><MathFormula formula="TC" /></span>)</span>
                     <div className="text-xl font-black text-slate-900 dark:text-white mt-0.5">
                         ${results.totalInventoryCost.toLocaleString()}
                     </div>
@@ -221,7 +221,7 @@ export function InventoryOptimizationTool() {
             {/* Parameters & Graphs */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Inputs Column */}
-                <div className="lg:col-span-4 space-y-4">
+                <div className="lg:col-span-4 space-y-4 min-w-0">
                     <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3.5 text-xs">
                         <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                             <Sliders className="w-4 h-4 text-emerald-600" />
@@ -230,7 +230,7 @@ export function InventoryOptimizationTool() {
 
                         <div>
                             <div className="flex justify-between font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                                <span>Demanda Anual ($D$):</span>
+                                <span>Demanda Anual (<MathFormula formula="D" />):</span>
                                 <span className="font-mono text-emerald-600 font-bold">{annualDemand.toLocaleString()} u/año</span>
                             </div>
                             <input
@@ -247,7 +247,7 @@ export function InventoryOptimizationTool() {
                         <div className="grid grid-cols-2 gap-3">
                             <div>
                                 <label className="block text-slate-600 dark:text-slate-400 font-semibold mb-1">
-                                    Costo Orden ($S$):
+                                    Costo Orden (<MathFormula formula="S" />):
                                 </label>
                                 <div className="relative">
                                     <span className="absolute left-2.5 top-2 text-slate-400">$</span>
@@ -261,7 +261,7 @@ export function InventoryOptimizationTool() {
                             </div>
                             <div>
                                 <label className="block text-slate-600 dark:text-slate-400 font-semibold mb-1">
-                                    Costo Mantener ($H$):
+                                    Costo Mantener (<MathFormula formula="H" />):
                                 </label>
                                 <div className="relative">
                                     <span className="absolute left-2.5 top-2 text-slate-400">$</span>
@@ -279,7 +279,7 @@ export function InventoryOptimizationTool() {
                         <div className="grid grid-cols-2 gap-3">
                             <div>
                                 <label className="block text-slate-600 dark:text-slate-400 font-semibold mb-1">
-                                    Lead Time ($L$ días):
+                                    Lead Time (<MathFormula formula="L" /> días):
                                 </label>
                                 <input
                                     type="number"
@@ -290,7 +290,7 @@ export function InventoryOptimizationTool() {
                             </div>
                             <div>
                                 <label className="block text-slate-600 dark:text-slate-400 font-semibold mb-1">
-                                    Desviación ($\sigma_d$):
+                                    Desviación (<MathFormula formula="\sigma_d" />):
                                 </label>
                                 <input
                                     type="number"
@@ -329,7 +329,7 @@ export function InventoryOptimizationTool() {
                             <Layers className="w-3.5 h-3.5 text-emerald-600" />
                             Formulaciones Clásicas de Inventarios
                         </div>
-                        <div className="space-y-1.5 text-slate-600 dark:text-slate-400 font-mono text-[11px]">
+                        <div className="space-y-1.5 text-slate-600 dark:text-slate-400 font-mono text-[11px] overflow-x-auto">
                             <div><MathFormula formula="EOQ = \sqrt{\frac{2DS}{H}}" /></div>
                             <div><MathFormula formula="ROP = d \cdot L + Z_\alpha \sigma_L" /></div>
                             <div><MathFormula formula="\sigma_L = \sqrt{L} \cdot \sigma_d, \quad SS = Z_\alpha \sigma_L" /></div>
@@ -339,17 +339,17 @@ export function InventoryOptimizationTool() {
                 </div>
 
                 {/* SVG Visualizations */}
-                <div className="lg:col-span-8 space-y-5">
+                <div className="lg:col-span-8 space-y-5 min-w-0">
                     {/* Cost Curve SVG */}
-                    <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-                        <div className="flex items-center justify-between">
+                    <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
-                                <LineChart className="w-4 h-4 text-emerald-600" />
+                                <LineChart className="w-4 h-4 text-emerald-600 shrink-0" />
                                 <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                                    Curva de Costos Anuales en Función del Tamaño de Lote ($Q$)
+                                    Curva de Costos Anuales en Función del Tamaño de Lote (<MathFormula formula="Q" />)
                                 </h4>
                             </div>
-                            <div className="flex items-center gap-3 text-[11px] font-mono">
+                            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono">
                                 <span className="flex items-center gap-1 text-blue-600 font-bold">
                                     <span className="w-2.5 h-0.5 bg-blue-500 inline-block"></span> Costo Ordenar
                                 </span>
@@ -436,10 +436,10 @@ export function InventoryOptimizationTool() {
                     </div>
 
                     {/* Sawtooth Inventory Cycle Diagram */}
-                    <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-                        <div className="flex items-center justify-between">
+                    <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                <TrendingDown className="w-4 h-4 text-emerald-600" />
+                                <TrendingDown className="w-4 h-4 text-emerald-600 shrink-0" />
                                 Dinámica del Ciclo de Inventarios (Gráfico Diente de Sierra con ROP & SS)
                             </h4>
                             <span className="text-[11px] font-mono text-slate-500">

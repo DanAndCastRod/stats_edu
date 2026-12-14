@@ -360,5 +360,30 @@
   - Sincronizar el commit de refinamiento conceptual en `origin/master`.
   - Presentar el informe de cierre al usuario.
 
+---
+
+### Sesión 7: 2026-12-13 — Correcciones Ola I1 (Navbar Desktop/Móvil, KaTeX, Tools Responsive y Sello URiT)
+
+- **Fecha y Hora**: `2026-12-14T00:29:15Z` (`2026-12-13T16:29:15-08:00` local).
+- **Objetivo de la sesión**: Resolver hallazgos de la auditoría visual Ola I1 en barra de navegación (`1024px–1440px` y `390px`), deduplicar CSS de KaTeX, renderizar con KaTeX real los delimitadores LaTeX crudos en portada y herramientas, corregir la etiqueta de Poisson en `DistributionWorkbench`, alinear el contador de herramientas a `10`, eliminar desbordamiento horizontal móvil en `/tools` (`390x844`), incorporar crédito discreto a URiT (`https://urit.services`) y registrar bitácora sin emojis.
+- **Acciones ejecutadas**:
+  - `components/shared/PublicNavbar.tsx`: compactación responsiva (`max-w-[1400px]`, `whitespace-nowrap`, `shrink-0`, etiquetas breves entre `1024px–1279px` y versión completa en `>=1280px`) evitando salto de línea de enlaces y recorte derecho del botón `"Aulas Virtuales"` en `1440px`, además de ajuste compacto para `390px`.
+  - `app/globals.css`: eliminación del `@import 'katex/dist/katex.min.css';` duplicado.
+  - `lib/tools-math.ts` y `components/tools/DistributionWorkbench.tsx`: incorporación de `shortName` en `DistributionMeta` / `DISTRIBUTIONS_REGISTRY` para corregir la séptima pestaña de `"de (Discreta)"` a `"Poisson (Discreta)"` y limpieza de nombre Chi-Cuadrado.
+  - `components/landing/InteractiveLabDemo.tsx`, `components/tools/DistributionWorkbench.tsx`, `components/tools/ForecastingWorkbench.tsx`, `components/tools/InventoryOptimizationTool.tsx` y `components/tools/CpmPertNetworkOptimizer.tsx`: sustitución de expresiones `$...$` crudas en JSX por `<MathFormula />` (con `normal-case` en encabezados en mayúsculas).
+  - `app/tools/page.tsx` y `components/tools/{QueueingTheoryCalculator,MarkovChainAnalyzer,EngineeringEconomicsCalculator,DeaEfficiencyCalculator,SpcQualityControlWorkbench,SimplexSolverTool}.tsx`: reemplazo del contador fijo `"6"` por `{TOOLS_CATALOG.length}` (`10`), y prevención de scroll horizontal en `390x844` mediante `overflow-x-hidden`, `min-w-0` en columnas/tarjetas y `flex-wrap` en controles.
+  - `app/page.tsx` y `app/tools/page.tsx`: inclusión del enlace discreto `"Desarrollado por URiT"` (`https://urit.services`) en pie de página.
+- **Decisiones arquitectónicas y técnicas**:
+  - Se mantuvo `<MathFormula />` con `normal-case` en textos JSX para respetar la rigurosidad matemática KaTeX sin alterar las cadenas Markdown de exportación en `copyToClipboard` ni la exportación estática `output: 'export'` para Cloudflare Pages.
+  - Se agregó `shortName` explícito a `DISTRIBUTIONS_REGISTRY` en lugar de usar `split(" ")[1]`, evitando fragilidad lingüística en nombres compuestos como `"Distribución de Poisson"`.
+- **Estado de verificación**:
+  - `npm ci`: completado (`exit 0`, Prisma Client generado).
+  - `npx tsc --noEmit`: completado sin errores (`exit 0`).
+  - `npm run build`: completado (`exit 0`, `prisma generate && next build`, `165/165` páginas estáticas generadas y exportadas a `out/`).
+  - Escaneo automatizado sobre líneas añadidas en `git diff`: `0` emojis introducidos.
+- **Próximos pasos y compromisos pendientes**:
+  - Revisión y eventual merge/push de la rama local `fix/ola-i1-navbar-katex-tools`.
+
+
 
 

@@ -283,12 +283,12 @@ ${constraintLines}
             </div>
 
             {/* Main Interactive Grid */}
-            <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Left Column: Model Builder (5 cols) */}
-                <div className="lg:col-span-5 space-y-4">
+                <div className="lg:col-span-5 space-y-4 min-w-0">
                     {/* Objective Function Card */}
                     <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center justify-between mb-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                 Función Objetivo
                             </h3>
@@ -323,7 +323,7 @@ ${constraintLines}
                         </div>
 
                         {/* Coeffs Z */}
-                        <div className="flex items-center gap-2 text-sm font-bold font-mono">
+                        <div className="flex flex-wrap items-center gap-2 text-sm font-bold font-mono">
                             <span className="text-slate-500">Z =</span>
                             <div className="flex items-center gap-1">
                                 <input
@@ -356,7 +356,7 @@ ${constraintLines}
 
                     {/* Constraints Builder Card */}
                     <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-3">
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                 Restricciones Estructurales
                             </h3>
@@ -374,7 +374,7 @@ ${constraintLines}
                             {constraints.map((c, i) => (
                                 <div
                                     key={i}
-                                    className="flex items-center gap-1.5 bg-white dark:bg-slate-900 p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold"
+                                    className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 bg-white dark:bg-slate-900 p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold"
                                 >
                                     <span className="w-5 text-slate-400">R{i + 1}:</span>
                                     <input
@@ -428,7 +428,7 @@ ${constraintLines}
 
                     {/* Optimal Solution & Shadow Prices Card */}
                     <div className="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-900/40 space-y-3">
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-xs font-bold uppercase tracking-wider text-blue-900 dark:text-blue-300 flex items-center gap-1.5">
                                 <CheckCircle2 className="h-4 w-4 text-blue-700 dark:text-blue-400" />
                                 Solución Óptima Global
@@ -486,7 +486,7 @@ ${constraintLines}
                 </div>
 
                 {/* Right Column: Step-by-Step Simplex Tableau Navigation (7 cols) */}
-                <div className="lg:col-span-7 space-y-4">
+                <div className="lg:col-span-7 space-y-4 min-w-0">
                     {/* Navigation Controls Bar */}
                     <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
@@ -498,7 +498,7 @@ ${constraintLines}
                             </span>
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                             <button
                                 disabled={currentStepIdx === 0}
                                 onClick={() => setCurrentStepIdx((p) => Math.max(0, p - 1))}

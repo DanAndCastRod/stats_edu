@@ -235,9 +235,9 @@ export function DistributionWorkbench() {
     }, [chartPoints, meta.isDiscrete, maxY])
 
     return (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden min-w-0">
             {/* Header */}
-            <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60">
+            <div className="p-4 sm:p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300 mb-2">
@@ -321,7 +321,7 @@ export function DistributionWorkbench() {
                                     : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
                             }`}
                         >
-                            {d.name.split(" ")[1] || d.name}
+                            {d.shortName}
                             <span className="ml-1.5 text-[10px] opacity-75 font-normal">
                                 ({d.category})
                             </span>
@@ -331,9 +331,9 @@ export function DistributionWorkbench() {
             </div>
 
             {/* Main Interactive Grid */}
-            <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Left Column: Parameter Sliders & Mode Controls (5 cols) */}
-                <div className="lg:col-span-5 space-y-5">
+                <div className="lg:col-span-5 space-y-5 min-w-0">
                     {/* Parameters Card */}
                     <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
                         <div className="flex items-center justify-between mb-3">
@@ -619,12 +619,12 @@ export function DistributionWorkbench() {
                 </div>
 
                 {/* Right Column: Visualization & Results Output (7 cols) */}
-                <div className="lg:col-span-7 space-y-5">
+                <div className="lg:col-span-7 space-y-5 min-w-0">
                     {/* SVG Graphic Canvas */}
                     <div className="p-4 rounded-xl bg-slate-950 text-white border border-slate-800 relative">
-                        <div className="flex justify-between items-center mb-2">
+                        <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
                             <div className="flex items-center gap-2">
-                                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
                                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">
                                     Gráfico de Densidad / Masa con Área Sombreada
                                 </span>
@@ -840,7 +840,7 @@ export function DistributionWorkbench() {
                             Aplicación en Ingeniería Industrial UTP
                         </div>
                         <p className="text-emerald-800 dark:text-emerald-400 leading-relaxed">
-                            En control estadístico de procesos (CEP), el intervalo $[\mu - 3\sigma, \mu + 3\sigma]$ concentra el 99.73% de la producción bajo distribución normal. En pruebas de hipótesis y muestreo de aceptación (MIL-STD), los quantiles determinan las zonas críticas de rechazo de la hipótesis nula $H_0$.
+                            En control estadístico de procesos (CEP), el intervalo <MathFormula formula="[\mu - 3\sigma, \mu + 3\sigma]" /> concentra el 99.73% de la producción bajo distribución normal. En pruebas de hipótesis y muestreo de aceptación (MIL-STD), los quantiles determinan las zonas críticas de rechazo de la hipótesis nula <MathFormula formula="H_0" />.
                         </p>
                     </div>
                 </div>

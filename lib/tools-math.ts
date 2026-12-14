@@ -32,6 +32,7 @@ export interface DistributionParams {
 export interface DistributionMeta {
     id: DistributionType
     name: string
+    shortName: string
     isDiscrete: boolean
     category: "Continua" | "Discreta"
     formulaKaTeX: string
@@ -45,6 +46,7 @@ export const DISTRIBUTIONS_REGISTRY: Record<DistributionType, DistributionMeta> 
     normal: {
         id: "normal",
         name: "Distribución Normal (Gaussiana)",
+        shortName: "Normal",
         isDiscrete: false,
         category: "Continua",
         formulaKaTeX: "f(x) = \\frac{1}{\\sigma \\sqrt{2\\pi}} \\exp\\left( -\\frac{(x-\\mu)^2}{2\\sigma^2} \\right)",
@@ -56,6 +58,7 @@ export const DISTRIBUTIONS_REGISTRY: Record<DistributionType, DistributionMeta> 
     studentt: {
         id: "studentt",
         name: "Distribución t de Student",
+        shortName: "t-Student",
         isDiscrete: false,
         category: "Continua",
         formulaKaTeX: "f(t) = \\frac{\\Gamma((\\nu+1)/2)}{\\sqrt{\\nu\\pi}\\Gamma(\\nu/2)} \\left(1 + \\frac{t^2}{\\nu}\\right)^{-\\frac{\\nu+1}{2}}",
@@ -66,7 +69,8 @@ export const DISTRIBUTIONS_REGISTRY: Record<DistributionType, DistributionMeta> 
     },
     chisquare: {
         id: "chisquare",
-        name: "Distribución Chi-Cuadrado (\\chi^2)",
+        name: "Distribución Chi-Cuadrado (χ²)",
+        shortName: "Chi-Cuadrado",
         isDiscrete: false,
         category: "Continua",
         formulaKaTeX: "f(x) = \\frac{1}{2^{k/2}\\Gamma(k/2)} x^{k/2-1} e^{-x/2} \\quad (x > 0)",
@@ -78,6 +82,7 @@ export const DISTRIBUTIONS_REGISTRY: Record<DistributionType, DistributionMeta> 
     centralF: {
         id: "centralF",
         name: "Distribución F de Fisher-Snedecor",
+        shortName: "F-Fisher",
         isDiscrete: false,
         category: "Continua",
         formulaKaTeX: "f(x) = \\frac{1}{B(d_1/2, d_2/2)} \\left(\\frac{d_1}{d_2}\\right)^{\\frac{d_1}{2}} x^{\\frac{d_1}{2}-1} \\left(1 + \\frac{d_1}{d_2}x\\right)^{-\\frac{d_1+d_2}{2}}",
@@ -89,6 +94,7 @@ export const DISTRIBUTIONS_REGISTRY: Record<DistributionType, DistributionMeta> 
     exponential: {
         id: "exponential",
         name: "Distribución Exponencial",
+        shortName: "Exponencial",
         isDiscrete: false,
         category: "Continua",
         formulaKaTeX: "f(x) = \\lambda e^{-\\lambda x} \\quad (x \\ge 0)",
@@ -100,6 +106,7 @@ export const DISTRIBUTIONS_REGISTRY: Record<DistributionType, DistributionMeta> 
     binomial: {
         id: "binomial",
         name: "Distribución Binomial",
+        shortName: "Binomial",
         isDiscrete: true,
         category: "Discreta",
         formulaKaTeX: "P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k}",
@@ -111,6 +118,7 @@ export const DISTRIBUTIONS_REGISTRY: Record<DistributionType, DistributionMeta> 
     poisson: {
         id: "poisson",
         name: "Distribución de Poisson",
+        shortName: "Poisson",
         isDiscrete: true,
         category: "Discreta",
         formulaKaTeX: "P(X = k) = \\frac{\\lambda^k e^{-\\lambda}}{k!}",
