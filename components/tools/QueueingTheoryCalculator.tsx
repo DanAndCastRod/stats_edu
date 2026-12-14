@@ -275,7 +275,7 @@ export function QueueingTheoryCalculator() {
                 </div>
 
                 {/* Model Selector Tabs */}
-                <div className="flex gap-2 mt-5">
+                <div className="flex flex-wrap gap-2 mt-5">
                     {(["M/M/1", "M/M/s", "M/M/s/K"] as const).map((m) => (
                         <button
                             key={m}
@@ -293,9 +293,9 @@ export function QueueingTheoryCalculator() {
             </div>
 
             {/* Main Interactive Body */}
-            <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Left Column: Parameters Input (5 cols) */}
-                <div className="lg:col-span-5 space-y-5">
+                <div className="lg:col-span-5 space-y-5 min-w-0">
                     {/* Operational Rates Card */}
                     <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
                         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5 mb-3">
@@ -462,7 +462,7 @@ export function QueueingTheoryCalculator() {
                 </div>
 
                 {/* Right Column: Performance Metrics & Visual Distribution (7 cols) */}
-                <div className="lg:col-span-7 space-y-5">
+                <div className="lg:col-span-7 space-y-5 min-w-0">
                     {/* Performance Metrics Grid */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         {/* L */}
@@ -557,9 +557,9 @@ export function QueueingTheoryCalculator() {
 
                     {/* Interactive Steady-State Distribution Bar Chart */}
                     <div className="p-4 rounded-xl bg-slate-950 text-white border border-slate-800">
-                        <div className="flex justify-between items-center mb-3">
+                        <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
                             <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                                <BarChart3 className="h-4 w-4 text-indigo-400" />
+                                <BarChart3 className="h-4 w-4 text-indigo-400 shrink-0" />
                                 Distribución de Probabilidades de Estado P_n (n = 0..15)
                             </span>
                             <span className="text-[11px] font-mono text-indigo-300">
@@ -568,7 +568,7 @@ export function QueueingTheoryCalculator() {
                         </div>
 
                         {/* Chart Grid */}
-                        <div className="h-40 flex items-end gap-1.5 pt-4 pb-2 border-b border-slate-800">
+                        <div className="h-40 flex items-end gap-1 sm:gap-1.5 pt-4 pb-2 border-b border-slate-800">
                             {results.Pn.map((prob, n) => {
                                 const maxP = Math.max(...results.Pn, 0.01)
                                 const heightPct = (prob / maxP) * 100
@@ -603,7 +603,7 @@ export function QueueingTheoryCalculator() {
                         </div>
 
                         {/* X-axis labels */}
-                        <div className="flex gap-1.5 pt-1 text-[10px] font-mono text-slate-400">
+                        <div className="flex gap-1 sm:gap-1.5 pt-1 text-[10px] font-mono text-slate-400">
                             {results.Pn.map((_, n) => (
                                 <div key={n} className="flex-1 text-center">
                                     {n}
@@ -628,7 +628,7 @@ export function QueueingTheoryCalculator() {
                     {/* Server Trade-Off Analysis Table */}
                     {model !== "M/M/1" && (
                         <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                            <div className="flex justify-between items-center mb-2">
+                            <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
                                 <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                                     Optimización Económica: Sensibilidad vs Número de Servidores
                                 </span>

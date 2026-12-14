@@ -302,9 +302,9 @@ ${flowRows}
             </div>
 
             {/* Main Interactive Grid */}
-            <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Left Column: Investment, TIO & Cash Flow Inputs (5 cols) */}
-                <div className="lg:col-span-5 space-y-5">
+                <div className="lg:col-span-5 space-y-5 min-w-0">
                     {/* Parameters Card */}
                     <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
                         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-3 flex items-center gap-1.5">
@@ -386,10 +386,10 @@ ${flowRows}
                                         key={t}
                                         className="flex items-center gap-2 bg-white dark:bg-slate-900 p-2 rounded-lg border border-slate-200 dark:border-slate-800"
                                     >
-                                        <span className="w-14 text-xs font-mono font-bold text-slate-500">
+                                        <span className="w-12 sm:w-14 shrink-0 text-xs font-mono font-bold text-slate-500">
                                             Año {t + 1}:
                                         </span>
-                                        <div className="relative flex-1">
+                                        <div className="relative flex-1 min-w-0">
                                             <input
                                                 type="number"
                                                 step="1000"
@@ -404,7 +404,7 @@ ${flowRows}
                                             />
                                             <span className="absolute left-2 top-1 text-xs text-slate-400">$</span>
                                         </div>
-                                        <span className="text-[11px] font-mono text-slate-500 whitespace-nowrap">
+                                        <span className="text-[11px] font-mono text-slate-500 whitespace-nowrap shrink-0">
                                             VP: ${discVal.toFixed(0)}
                                         </span>
                                     </div>
@@ -415,7 +415,7 @@ ${flowRows}
                 </div>
 
                 {/* Right Column: Financial Results, Decision Verdict & VPN Profile Curve (7 cols) */}
-                <div className="lg:col-span-7 space-y-5">
+                <div className="lg:col-span-7 space-y-5 min-w-0">
                     {/* Financial Metrics Cards Grid */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         {/* VPN */}
@@ -520,7 +520,7 @@ ${flowRows}
 
                     {/* VPN Profile Curve (SVG) */}
                     <div className="p-4 rounded-xl bg-slate-950 text-white border border-slate-800">
-                        <div className="flex justify-between items-center mb-2">
+                        <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
                             <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">
                                 Perfil del Valor Presente Neto VPN(i)
                             </span>

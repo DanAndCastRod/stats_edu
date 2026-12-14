@@ -296,7 +296,7 @@ ${pnTable}
                 </div>
 
                 {/* Dimension switch */}
-                <div className="flex items-center gap-3 mt-4">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-4">
                     <span className="text-xs font-bold text-slate-500">Dimensión de la Cadena:</span>
                     <button
                         onClick={() => {
@@ -328,12 +328,12 @@ ${pnTable}
             </div>
 
             {/* Main Interactive Grid */}
-            <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Left Column: Transition Matrix Input (5 cols) */}
-                <div className="lg:col-span-5 space-y-5">
+                <div className="lg:col-span-5 space-y-5 min-w-0">
                     {/* Matrix Input Grid */}
                     <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
-                        <div className="flex items-center justify-between mb-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                 Matriz Estocástica de Transición (P)
                             </h3>
@@ -351,11 +351,11 @@ ${pnTable}
                                 const rowSum = rowSums[i]
                                 const isRowValid = Math.abs(rowSum - 1.0) < 0.005
                                 return (
-                                    <div key={i} className="flex items-center gap-2">
-                                        <span className="w-12 text-xs font-mono font-bold text-slate-500">
+                                    <div key={i} className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                                        <span className="w-8 sm:w-12 shrink-0 text-xs font-mono font-bold text-slate-500">
                                             S_{i + 1}
                                         </span>
-                                        <div className="grid grid-cols-3 gap-1.5 flex-1">
+                                        <div className="grid grid-cols-3 gap-1.5 flex-1 min-w-0">
                                             {row.map((val, j) => (
                                                 <input
                                                     key={j}
@@ -376,7 +376,7 @@ ${pnTable}
                                             {size === 2 && <div className="hidden" />}
                                         </div>
                                         <span
-                                            className={`text-[11px] font-mono font-bold px-1.5 py-0.5 rounded ${
+                                            className={`shrink-0 text-[11px] font-mono font-bold px-1.5 py-0.5 rounded ${
                                                 isRowValid
                                                     ? "text-emerald-700 bg-emerald-100 dark:bg-emerald-950 dark:text-emerald-300"
                                                     : "text-rose-700 bg-rose-100 dark:bg-rose-950 dark:text-rose-300"
@@ -407,12 +407,12 @@ ${pnTable}
                                 n = {steps} pasos
                             </span>
                         </div>
-                        <div className="flex gap-2">
+                        <div className="flex flex-wrap gap-1.5 sm:gap-2">
                             {[1, 2, 5, 10, 20, 50].map((st) => (
                                 <button
                                     key={st}
                                     onClick={() => setSteps(st)}
-                                    className={`flex-1 py-1.5 text-xs font-bold rounded-lg border ${
+                                    className={`flex-1 min-w-[44px] py-1.5 text-xs font-bold rounded-lg border ${
                                         steps === st
                                             ? "bg-purple-900 text-white border-purple-900"
                                             : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
@@ -451,10 +451,10 @@ ${pnTable}
                 </div>
 
                 {/* Right Column: Visualization Diagram & Multi-step Matrix (7 cols) */}
-                <div className="lg:col-span-7 space-y-5">
+                <div className="lg:col-span-7 space-y-5 min-w-0">
                     {/* Visual State Transition Diagram (SVG Canvas) */}
                     <div className="p-4 rounded-xl bg-slate-950 text-white border border-slate-800">
-                        <div className="flex justify-between items-center mb-2">
+                        <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
                             <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">
                                 Diagrama Topológico de Estados y Transiciones
                             </span>

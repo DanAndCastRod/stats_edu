@@ -232,7 +232,7 @@ export function SpcQualityControlWorkbench() {
             {/* Main Interactive Controls & Graphics */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Specifications and Subgroup Editor Form */}
-                <div className="lg:col-span-4 space-y-4">
+                <div className="lg:col-span-4 space-y-4 min-w-0">
                     <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                         <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                             <Sliders className="w-4 h-4 text-blue-600" />
@@ -304,7 +304,7 @@ export function SpcQualityControlWorkbench() {
                             <Gauge className="w-3.5 h-3.5 text-blue-600" />
                             Modelos Matemáticos Shewhart
                         </div>
-                        <div className="space-y-1.5 text-slate-600 dark:text-slate-400 font-mono text-[11px]">
+                        <div className="space-y-1.5 text-slate-600 dark:text-slate-400 font-mono text-[11px] overflow-x-auto">
                             <div><MathFormula formula="UCL_{\bar{X}} = \bar{\bar{X}} + A_2 \bar{R}" /></div>
                             <div><MathFormula formula="LCL_{\bar{X}} = \bar{\bar{X}} - A_2 \bar{R}" /></div>
                             <div><MathFormula formula="C_p = \frac{USL - LSL}{6\hat{\sigma}}, \quad \hat{\sigma} = \frac{\bar{R}}{d_2}" /></div>
@@ -314,15 +314,15 @@ export function SpcQualityControlWorkbench() {
                 </div>
 
                 {/* SVG Shewhart Chart */}
-                <div className="lg:col-span-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-                    <div className="flex items-center justify-between">
+                <div className="lg:col-span-8 bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 min-w-0">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                            <BarChart3 className="w-4 h-4 text-blue-600" />
+                            <BarChart3 className="w-4 h-4 text-blue-600 shrink-0" />
                             <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                                 Gráfico de Control X̄ (Media por Subgrupo)
                             </h4>
                         </div>
-                        <div className="flex items-center gap-3 text-[11px] font-mono">
+                        <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono">
                             <span className="flex items-center gap-1 text-rose-600 font-bold">
                                 <span className="w-2.5 h-0.5 bg-rose-500 inline-block"></span> UCL: {results.xBarChart.ucl}
                             </span>

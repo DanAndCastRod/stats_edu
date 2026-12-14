@@ -124,7 +124,7 @@ export function CpmPertNetworkOptimizer() {
                         </h3>
                     </div>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                        Cálculo de ruta crítica, holguras totales ($ES, EF, LS, LF$), varianza probabilística y probabilidad de culminación antes del plazo.
+                        Cálculo de ruta crítica, holguras totales (<MathFormula formula="ES, EF, LS, LF" />), varianza probabilística y probabilidad de culminación antes del plazo.
                     </p>
                 </div>
 
@@ -166,14 +166,14 @@ export function CpmPertNetworkOptimizer() {
                     <span className="text-[10px] text-slate-500">Tiempo mínimo de entrega</span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <span className="text-[10px] uppercase font-bold text-slate-400">Ruta Crítica ($CP$)</span>
+                    <span className="text-[10px] uppercase font-bold text-slate-400">Ruta Crítica (<span className="normal-case"><MathFormula formula="CP" /></span>)</span>
                     <div className="text-sm font-black text-rose-600 dark:text-rose-400 mt-1 font-mono tracking-tight">
                         {results.criticalPath.join(" → ")}
                     </div>
                     <span className="text-[10px] text-slate-500">Actividades con holgura = 0</span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <span className="text-[10px] uppercase font-bold text-slate-400">Desviación ($\sigma_P$)</span>
+                    <span className="text-[10px] uppercase font-bold text-slate-400">Desviación (<span className="normal-case"><MathFormula formula="\sigma_P" /></span>)</span>
                     <div className="text-xl font-black text-slate-900 dark:text-white mt-0.5">
                         {results.projectStdDev} sem
                     </div>
@@ -187,18 +187,18 @@ export function CpmPertNetworkOptimizer() {
                     <span className="text-[10px] text-slate-500">Para meta de {targetDeadline} semanas</span>
                 </div>
                 <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm col-span-2 sm:col-span-1">
-                    <span className="text-[10px] uppercase font-bold text-slate-400">Puntaje $Z$ Normal</span>
+                    <span className="text-[10px] uppercase font-bold text-slate-400">Puntaje <MathFormula formula="Z" /> Normal</span>
                     <div className="text-xl font-black text-indigo-600 dark:text-indigo-400 mt-0.5">
                         {results.completionProbability?.zScore}
                     </div>
-                    <span className="text-[10px] text-slate-500">$Z = (T - T_e) / \sigma$</span>
+                    <span className="text-[10px] text-slate-500"><MathFormula formula="Z = (T - T_e) / \sigma" /></span>
                 </div>
             </div>
 
             {/* Layout: Target Simulation & Network Flow */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Control Panel */}
-                <div className="lg:col-span-4 space-y-4">
+                <div className="lg:col-span-4 space-y-4 min-w-0">
                     <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 text-xs">
                         <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                             <Sliders className="w-4 h-4 text-rose-600" />
@@ -246,7 +246,7 @@ export function CpmPertNetworkOptimizer() {
                             <Layers className="w-3.5 h-3.5 text-rose-600" />
                             Ecuaciones de Redes CPM / PERT
                         </div>
-                        <div className="space-y-1.5 text-slate-600 dark:text-slate-400 font-mono text-[11px]">
+                        <div className="space-y-1.5 text-slate-600 dark:text-slate-400 font-mono text-[11px] overflow-x-auto">
                             <div><MathFormula formula="t_e = \frac{a + 4m + b}{6}, \quad \sigma^2 = \left(\frac{b-a}{6}\right)^2" /></div>
                             <div><MathFormula formula="EF = ES + t_e, \quad LS = LF - t_e" /></div>
                             <div><MathFormula formula="H_i = LS_i - ES_i \quad (H = 0 \implies \text{Crítica})" /></div>
@@ -256,10 +256,10 @@ export function CpmPertNetworkOptimizer() {
                 </div>
 
                 {/* Activities Table & Network Diagram */}
-                <div className="lg:col-span-8 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-                    <div className="flex items-center justify-between">
+                <div className="lg:col-span-8 bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 min-w-0">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                            <Flame className="w-4 h-4 text-rose-600" />
+                            <Flame className="w-4 h-4 text-rose-600 shrink-0" />
                             <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                                 Tabla de Pases Adelante / Atrás y Holguras
                             </h4>
@@ -275,7 +275,7 @@ export function CpmPertNetworkOptimizer() {
                                 <tr>
                                     <th className="p-2">Actividad</th>
                                     <th className="p-2">Pred.</th>
-                                    <th className="p-2 text-right">Duración ($T_e$)</th>
+                                    <th className="p-2 text-right">Duración (<span className="normal-case"><MathFormula formula="T_e" /></span>)</th>
                                     <th className="p-2 text-right">ES</th>
                                     <th className="p-2 text-right">EF</th>
                                     <th className="p-2 text-right">LS</th>

@@ -112,7 +112,7 @@ export function InteractiveLabDemo() {
                                         Parámetros de la Muestra
                                     </h3>
                                     <p className="text-xs text-slate-500 mt-1">
-                                        Ajusta las variables muestrales para recalcular el intervalo de confianza de la media poblacional $\mu$.
+                                        Ajusta las variables muestrales para recalcular el intervalo de confianza de la media poblacional <MathFormula formula="\mu" />.
                                     </p>
                                 </div>
 

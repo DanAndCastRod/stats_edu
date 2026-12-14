@@ -320,10 +320,10 @@ ${dmuRows}
             </div>
 
             {/* Main Interactive Grid */}
-            <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Left Column: DMUs Input Table (6 cols) */}
-                <div className="lg:col-span-6 space-y-4">
-                    <div className="flex items-center justify-between">
+                <div className="lg:col-span-6 space-y-4 min-w-0">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                             <Layers className="h-4 w-4 text-sky-700 dark:text-sky-400" />
                             Matriz de Unidades de Decisión (DMUs)
@@ -449,10 +449,10 @@ ${dmuRows}
                 </div>
 
                 {/* Right Column: Efficient Frontier Chart & Benchmarking (6 cols) */}
-                <div className="lg:col-span-6 space-y-4">
+                <div className="lg:col-span-6 space-y-4 min-w-0">
                     {/* SVG Frontier Plot */}
                     <div className="p-4 rounded-xl bg-slate-950 text-white border border-slate-800">
-                        <div className="flex justify-between items-center mb-2">
+                        <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
                             <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">
                                 Frontera Envolvente Eficiente de Producción (Iso-cuanta)
                             </span>
