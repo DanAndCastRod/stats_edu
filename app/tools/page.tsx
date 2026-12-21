@@ -33,6 +33,7 @@ import {
     ForecastingWorkbench,
     CpmPertNetworkOptimizer
 } from "@/components/tools"
+import { ToolsPyodideLab } from "@/components/tools/ToolsPyodideLab"
 import { Boxes, Network as NetworkIcon } from "lucide-react"
 
 type ToolCategory =
@@ -312,6 +313,16 @@ export default function ToolsSuitePage() {
                     </div>
                 </section>
 
+                {/* Highlighted Step-by-Step Guide + Live Pyodide Python Sandbox */}
+                <ToolsPyodideLab
+                    activeToolId={activeToolId}
+                    onSelectTool={(id) => {
+                        setActiveToolId(id)
+                        const el = document.getElementById("workspace")
+                        if (el) el.scrollIntoView({ behavior: "smooth" })
+                    }}
+                />
+
                 {/* Catalog Cards Grid */}
                 <section className="pt-6 border-t border-slate-200 dark:border-slate-800 min-w-0">
                     <div className="mb-4">
@@ -384,8 +395,15 @@ export default function ToolsSuitePage() {
                                         </div>
 
                                         <div className="flex items-center justify-between text-xs font-bold text-blue-900 dark:text-blue-400">
-                                            <span>
-                                                {isActive ? "✓ En Ejecución" : "Cargar Simulador"}
+                                            <span className="inline-flex items-center gap-1.5">
+                                                {isActive ? (
+                                                    <>
+                                                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                                                        <span>En Ejecución</span>
+                                                    </>
+                                                ) : (
+                                                    "Cargar Simulador"
+                                                )}
                                             </span>
                                             <ArrowRight className="h-3.5 w-3.5" />
                                         </div>

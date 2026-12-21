@@ -384,6 +384,25 @@
 - **Próximos pasos y compromisos pendientes**:
   - Revisión y eventual merge/push de la rama local `fix/ola-i1-navbar-katex-tools`.
 
+---
+
+### Sesión 8: 2026-12-21 — Ola I3: Sandbox Pyodide Destacado y Guía Paso a Paso en `/tools`
+
+- **Fecha y Hora**: `2026-12-21T15:30:00Z`.
+- **Objetivo de la sesión**: Incorporar un panel destacado en `/tools` que integre una guía paso a paso sincronizada con la calculadora activa (parámetros, fórmula LaTeX en KaTeX e interpretación) junto con un sandbox interactivo de Python en vivo ejecutado en navegador mediante Pyodide WebAssembly (`PyodideProvider`), preservando la exportación estática de Cloudflare Pages y la responsividad móvil (`390x844`) sin emojis.
+- **Acciones ejecutadas**:
+  - `lib/tools-guides.ts`: creación del catálogo estructurado de guías para las 10 herramientas de `/tools` (`distributions`, `queueing`, `markov`, `economics`, `dea`, `simplex`, `spc`, `inventory`, `forecasting`, `cpm`), con pasos detallados, fórmulas en LaTeX, pautas de interpretación y scripts Python reproducibles con NumPy y SciPy.
+  - `components/tools/ToolsPyodideLab.tsx`: creación del panel destacado con dos pestañas (`"Guía paso a paso"` y `"Sandbox Python en vivo (Pyodide)"`), renderizado matemático vía `<MathFormula />`, selector de plantillas sincronizado con la herramienta activa, editor con atajo `Ctrl + Enter`, estado de carga claro y salida `stdout` / Matplotlib PNG en navegador con `PyodideProvider`.
+  - `app/tools/page.tsx`: integración de `<ToolsPyodideLab />` debajo del panel de simulación activo con contención `min-w-0` y `overflow-x-hidden` para evitar desbordamiento horizontal en `390x844`.
+- **Decisiones arquitectónicas y técnicas**:
+  - Se montó `PyodideProvider` de forma encapsulada en `ToolsPyodideLab` (reutilizando contexto existente si lo hubiera) para mantener el worker compartido en `/tools` sin alterar el layout global ni requerir backend dinámico.
+  - Se implementó el sandbox con iconos vectoriales de `lucide-react` y cero emojis para mantener la sobriedad académica institucional.
+- **Estado de verificación**:
+  - `npx tsc --noEmit`: completado sin errores (`exit 0`).
+  - `npm run build`: exportación estática completa (`exit 0`).
+  - Escaneo Python de emojis sobre archivos tocados: `0` hallazgos.
+
+
 
 
 
