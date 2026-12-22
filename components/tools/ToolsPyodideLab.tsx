@@ -205,14 +205,14 @@ function ToolsPyodideLabInner({ activeToolId, onSelectTool }: ToolsPyodideLabPro
             {activeTab === "guide" ? (
                 <div role="tabpanel" className="p-4 sm:p-6 space-y-6 min-w-0">
                     {/* Formula canonica en KaTeX */}
-                    <div className="rounded-xl border border-blue-200/80 dark:border-blue-900/60 bg-blue-50/50 dark:bg-blue-950/20 p-4 overflow-x-auto">
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-blue-900 dark:text-blue-300 mb-2">
+                    <div className="rounded-xl border border-blue-200/80 dark:border-blue-900/60 bg-blue-50/50 dark:bg-blue-950/20 p-3 sm:p-4 min-w-0">
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-blue-900 dark:text-blue-300 mb-1.5 sm:mb-2">
                             Formulación matemática de referencia
                         </p>
-                        <div className="py-1 text-slate-900 dark:text-slate-100">
+                        <div className="py-0.5 sm:py-1 text-xs sm:text-sm text-slate-900 dark:text-slate-100 overflow-x-auto max-w-full [&_.katex-display]:my-1">
                             <MathFormula formula={activeGuide.formulaLatex} block />
                         </div>
-                        <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                        <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 sm:mt-2 leading-relaxed">
                             {activeGuide.formulaNote}
                         </p>
                     </div>
@@ -269,8 +269,8 @@ function ToolsPyodideLabInner({ activeToolId, onSelectTool }: ToolsPyodideLabPro
             ) : (
                 <div role="tabpanel" className="min-w-0">
                     {/* Barra de control del Sandbox */}
-                    <div className="px-4 sm:px-6 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col md:flex-row md:items-center justify-between gap-3">
-                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 min-w-0">
+                    <div className="px-4 sm:px-6 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col md:flex-row md:items-center justify-between gap-3 min-w-0">
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 min-w-0 flex-1">
                             <label
                                 htmlFor="pyodide-tool-script"
                                 className="text-xs font-bold text-slate-600 dark:text-slate-300 shrink-0"
@@ -281,7 +281,7 @@ function ToolsPyodideLabInner({ activeToolId, onSelectTool }: ToolsPyodideLabPro
                                 id="pyodide-tool-script"
                                 value={scriptToolId}
                                 onChange={(e) => handleSelectScript(e.target.value)}
-                                className="w-full sm:w-auto max-w-full px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-600"
+                                className="w-full max-w-full min-w-0 flex-1 truncate px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-600"
                             >
                                 {TOOL_GUIDE_LIST.map((g) => (
                                     <option key={g.id} value={g.id}>
